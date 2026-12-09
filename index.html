@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rushita's Calculus &amp; AI Observatory — NMIMS Indore B.Tech AI &amp; DS</title>
+  <meta
+    name="description"
+    content="Rushita Varma's first web application: an interactive parallax journey through 1st-year NMIMS Indore B.Tech AI & Data Science calculus, vectors, gradients, curls, and their applications in Artificial Intelligence."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Deep Background Parallax Coordinate Field (Layer 0) -->
+  <div class="parallax-backdrop" aria-hidden="true">
+    <div class="grid-plane" data-parallax="0.12"></div>
+    <div class="ambient-orb orb-amber" data-parallax="0.18"></div>
+    <div class="ambient-orb orb-cyan" data-parallax="-0.14"></div>
+    <div class="ambient-orb orb-rose" data-parallax="0.22"></div>
+    <!-- Floating Mathematical Glyphs (Layer 1) -->
+    <div class="floating-glyph glyph-1" data-parallax="0.32" data-rotate="0.04">&int;<sub>a</sub><sup>b</sup></div>
+    <div class="floating-glyph glyph-2" data-parallax="-0.26" data-rotate="-0.05">&nabla; &times; F</div>
+    <div class="floating-glyph glyph-3" data-parallax="0.4" data-rotate="0.03">&part;L/&part;w</div>
+    <div class="floating-glyph glyph-4" data-parallax="-0.3" data-rotate="0.06">A&thinsp;v = &lambda;&thinsp;v</div>
+    <div class="floating-glyph glyph-5" data-parallax="0.28" data-rotate="-0.04">&Sigma; w<sub>i</sub>x<sub>i</sub></div>
+  </div>
+
+  <!-- Top Navigation & Live Calculus Scroll Telemetry -->
+  <header class="top-nav">
+    <a href="#hero" class="brand">
+      <span class="brand-mark">&nabla;</span>
+      <span class="brand-text">
+        <strong>Rushita&rsquo;s First App</strong>
+        <small>NMIMS Indore &bull; B.Tech AI &amp; DS</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Chapter Navigation">
+      <a href="#differentiation" data-nav="differentiation">Differentiation</a>
+      <a href="#integration" data-nav="integration">Integration</a>
+      <a href="#gradients" data-nav="gradients">Gradients</a>
+      <a href="#curl" data-nav="curl">Curl &amp; Fields</a>
+      <a href="#vectors" data-nav="vectors">Vectors &amp; Algebra</a>
+      <a href="#syllabus" data-nav="syllabus">NMIMS Syllabus</a>
+    </nav>
+
+    <div class="telemetry-pill" aria-label="Scroll Calculus Telemetry">
+      <span class="telemetry-item">y = <code id="tel-y">0</code>px</span>
+      <span class="telemetry-divider">|</span>
+      <span class="telemetry-item">dy/dt = <code id="tel-v">0</code></span>
+    </div>
+  </header>
+
+  <!-- Right Chapter Progress Rail -->
+  <aside class="chapter-rail" aria-label="Scroll Progress Rail">
+    <div class="rail-track">
+      <div class="rail-fill" id="scroll-progress-bar"></div>
+    </div>
+    <ul class="rail-dots" id="rail-dots">
+      <li><a href="#hero" class="active" data-section="hero" title="Introduction"><span>00</span></a></li>
+      <li><a href="#differentiation" data-section="differentiation" title="Differentiation"><span>01</span></a></li>
+      <li><a href="#integration" data-section="integration" title="Integration"><span>02</span></a></li>
+      <li><a href="#gradients" data-section="gradients" title="Gradients"><span>03</span></a></li>
+      <li><a href="#curl" data-section="curl" title="Curl & Vector Fields"><span>04</span></a></li>
+      <li><a href="#vectors" data-section="vectors" title="Vectors & Linear Algebra"><span>05</span></a></li>
+      <li><a href="#syllabus" data-section="syllabus" title="NMIMS Syllabus"><span>06</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <!-- ============================================================
+         00. HERO SECTION — RUSHITA'S FIRST APPLICATION
+         ============================================================ -->
+    <section id="hero" class="hero-section" data-chapter="hero">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content" data-parallax="-0.18">
+        <div class="badge-row reveal">
+          <span class="pill pill-amber">First Web Application</span>
+          <span class="pill pill-outline">SVKM&rsquo;s NMIMS Indore &bull; MPSTME</span>
+          <span class="pill pill-outline">B.Tech AI &amp; Data Science &bull; Year 1</span>
+        </div>
+
+        <h1 class="hero-title reveal">
+          Where <em>Calculus</em><br />
+          Teaches Machines to Learn
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          Hi, I&rsquo;m <strong>Rushita Varma</strong> &mdash; a first-year B.Tech Artificial Intelligence &amp; Data Science
+          student at <strong>NMIMS Indore</strong>. Calculus is my favorite subject because every derivative, integral,
+          gradient, curl, and vector transformation is secretly the engine behind modern AI.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#differentiation" class="btn btn-primary">
+            Explore Interactive Labs
+            <span aria-hidden="true">&darr;</span>
+          </a>
+          <a href="#syllabus" class="btn btn-ghost">
+            View NMIMS Syllabus Map
+          </a>
+        </div>
+
+        <div class="hero-metrics reveal">
+          <div class="metric-card">
+            <span class="metric-value">6</span>
+            <span class="metric-label">Interactive Math Labs</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">Sem I &amp; II</span>
+            <span class="metric-label">NMIMS Core Curriculum</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">&nabla;f &middot; &int; &middot; &nabla;&times;F</span>
+            <span class="metric-label">First-Principles AI Math</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" data-parallax="0.15">
+        <span>Scroll to differentiate the landscape</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         01. DIFFERENTIATION — RATES OF CHANGE & BACKPROPAGATION
+         ============================================================ -->
+    <section id="differentiation" class="concept-section" data-chapter="differentiation">
+      <div class="section-inner">
+        <div class="concept-copy" data-parallax="0.06">
+          <div class="chapter-tag">01 / Differentiation &amp; Chain Rule</div>
+          <h2 class="section-title">
+            Local Slopes, <em>Taylor Series</em> &amp; Backpropagation
+          </h2>
+          <p class="lead">
+            In Semester I Calculus, differentiation measures instantaneous sensitivity: how a tiny nudge
+            <code>&Delta;x</code> changes <code>f(x)</code>. In neural networks, that exact idea scales to
+            billions of weights via the multivariable Chain Rule.
+          </p>
+
+          <div class="dual-cards">
+            <article class="info-card">
+              <h3>NMIMS Syllabus Roots</h3>
+              <ul>
+                <li>Rolle&rsquo;s, Lagrange&rsquo;s &amp; Cauchy&rsquo;s Mean Value Theorems</li>
+                <li>Taylor&rsquo;s &amp; Maclaurin&rsquo;s series expansions</li>
+                <li>L&rsquo;Hospital&rsquo;s Rule &amp; indeterminate forms</li>
+                <li>Partial derivatives &amp; Euler&rsquo;s Theorem</li>
+              </ul>
+            </article>
+            <article class="info-card accent-amber">
+              <h3>Applicability in AI</h3>
+              <ul>
+                <li><strong>Backpropagation:</strong> Recursive Chain Rule through network layers</li>
+                <li><strong>Activation Design:</strong> Smooth derivatives in GELU, Swish &amp; Sigmoid</li>
+                <li><strong>Second-Order Optimization:</strong> Taylor quadratics &amp; Hessian curvature</li>
+                <li><strong>Sensitivity Analysis:</strong> Feature attribution &amp; saliency maps</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="formula-banner">
+            <span class="formula-label">Core Bridge</span>
+            <code>&part;L / &part;w<sub>1</sub> = (&part;L / &part;y) &middot; (&part;y / &part;h) &middot; (&part;h / &part;w<sub>1</sub>)</code>
+          </div>
+        </div>
+
+        <div class="lab-panel reveal" data-parallax="-0.05">
+          <div class="lab-header">
+            <div>
+              <span class="lab-kicker">Interactive Lab 01</span>
+              <h3>Tangent Line &amp; Taylor Approximation</h3>
+            </div>
+            <div class="lab-controls-inline">
+              <label for="diff-fn-select" class="sr-only">Function</label>
+              <select id="diff-fn-select" class="select-input">
+                <option value="cubic">f(x) = 0.25x&sup3; &minus; x</option>
+                <option value="sigmoid">Sigmoid &sigma;(x) = 1 / (1 + e<sup>&minus;x</sup>)</option>
+                <option value="wave">Loss Wave: sin(1.6x) + 0.2x&sup2;</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="diff-canvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Evaluation Point <code>x<sub>0</sub></code></span>
+                <strong id="diff-x-val">0.80</strong>
+              </div>
+              <input id="diff-x-slider" type="range" min="-2.6" max="2.6" step="0.05" value="0.8" />
+            </div>
+            <label class="toggle-chip">
+              <input id="diff-taylor-toggle" type="checkbox" checked />
+              <span>Show 2nd-Order Taylor Parabola</span>
+            </label>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span>Value f(x<sub>0</sub>)</span>
+              <code id="diff-fx">0.00</code>
+            </div>
+            <div class="readout-box">
+              <span>1st Derivative f&prime;(x<sub>0</sub>)</span>
+              <code id="diff-dfx">0.00</code>
+            </div>
+            <div class="readout-box">
+              <span>Curvature f&Prime;(x<sub>0</sub>)</span>
+              <code id="diff-d2fx">0.00</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         02. INTEGRATION — ACCUMULATION & PROBABILISTIC AI
+         ============================================================ -->
+    <section id="integration" class="concept-section alt-layout" data-chapter="integration">
+      <div class="section-inner">
+        <div class="lab-panel reveal" data-parallax="-0.06">
+          <div class="lab-header">
+            <div>
+              <span class="lab-kicker">Interactive Lab 02</span>
+              <h3>Riemann Sum &amp; Probability Density</h3>
+            </div>
+            <div class="lab-controls-inline">
+              <select id="int-fn-select" class="select-input">
+                <option value="gaussian">Gaussian PDF: e<sup>&minus;x&sup2;/2</sup> / &radic;(2&pi;)</option>
+                <option value="beta">Beta-like Curve: 6x(1&minus;x)</option>
+                <option value="roc">ROC Curve Area (TPR vs FPR)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="int-canvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Riemann Subdivisions <code>n</code></span>
+                <strong id="int-n-val">16</strong>
+              </div>
+              <input id="int-n-slider" type="range" min="4" max="80" step="1" value="16" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Upper Limit <code>b</code></span>
+                <strong id="int-b-val">1.20</strong>
+              </div>
+              <input id="int-b-slider" type="range" min="-1.5" max="2.5" step="0.05" value="1.2" />
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span>Riemann Sum</span>
+              <code id="int-riemann">0.0000</code>
+            </div>
+            <div class="readout-box">
+              <span>Exact Integral</span>
+              <code id="int-exact">0.0000</code>
+            </div>
+            <div class="readout-box">
+              <span>Approximation Error</span>
+              <code id="int-error">0.0000</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-copy" data-parallax="0.07">
+          <div class="chapter-tag">02 / Integral Calculus &amp; Improper Integrals</div>
+          <h2 class="section-title">
+            Accumulating Belief: <em>Integrals</em> in Probability &amp; Diffusion
+          </h2>
+          <p class="lead">
+            Where differentiation zooms into an instant, integration sums infinite slices into continuous probability,
+            expectation values, and model evaluation metrics.
+          </p>
+
+          <div class="dual-cards">
+            <article class="info-card">
+              <h3>NMIMS Syllabus Roots</h3>
+              <ul>
+                <li>Definite integrals, arc length, areas &amp; volumes</li>
+                <li>Improper integrals &amp; convergence</li>
+                <li>Beta <code>B(m, n)</code> &amp; Gamma <code>&Gamma;(n)</code> functions</li>
+                <li>Double &amp; triple multiple integrals</li>
+              </ul>
+            </article>
+            <article class="info-card accent-cyan">
+              <h3>Applicability in AI</h3>
+              <ul>
+                <li><strong>Bayesian Marginalization:</strong> Integrating out latent variables <code>&int; p(x|z)p(z)dz</code></li>
+                <li><strong>Model Evaluation:</strong> Area Under the ROC Curve (AUC-ROC)</li>
+                <li><strong>Beta/Gamma Priors:</strong> Thompson sampling, Dirichlet &amp; Beta distributions</li>
+                <li><strong>Diffusion &amp; Flow AI:</strong> Integrating continuous ODE trajectories from noise to image</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="formula-banner">
+            <span class="formula-label">Core Bridge</span>
+            <code>P(a &le; X &le; b) = &int;<sub>a</sub><sup>b</sup> f(x)&thinsp;dx &nbsp;|&nbsp; &Gamma;(n) = &int;<sub>0</sub><sup>&infin;</sup> t<sup>n&minus;1</sup>e<sup>&minus;t</sup>dt</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         03. GRADIENTS — MULTIVARIABLE CALCULUS & LOSS LANDSCAPES
+         ============================================================ -->
+    <section id="gradients" class="concept-section" data-chapter="gradients">
+      <div class="section-inner">
+        <div class="concept-copy" data-parallax="0.06">
+          <div class="chapter-tag">03 / Gradients &amp; Constrained Optimization</div>
+          <h2 class="section-title">
+            Navigating <em>Loss Landscapes</em> with Steepest Descent
+          </h2>
+          <p class="lead">
+            The gradient vector <code>&nabla;f</code> points uphill in the direction of steepest increase.
+            Flip its sign to <code>&minus;&eta;&nabla;L(w)</code> and you get Gradient Descent &mdash; the optimization
+            compass of deep learning.
+          </p>
+
+          <div class="dual-cards">
+            <article class="info-card">
+              <h3>NMIMS Syllabus Roots</h3>
+              <ul>
+                <li>Functions of several variables &amp; partial derivatives</li>
+                <li>Directional derivative <code>D<sub>u</sub>f = &nabla;f &middot; u</code></li>
+                <li>Unconstrained maxima, minima &amp; saddle points</li>
+                <li>Lagrange&rsquo;s Method of Undetermined Multipliers</li>
+              </ul>
+            </article>
+            <article class="info-card accent-emerald">
+              <h3>Applicability in AI</h3>
+              <ul>
+                <li><strong>Neural Training:</strong> SGD, Momentum &amp; Adam optimizers navigating non-convex loss</li>
+                <li><strong>Support Vector Machines:</strong> Lagrange multipliers finding optimal margin hyperplanes</li>
+                <li><strong>Adversarial Robustness:</strong> Fast Gradient Sign Method (FGSM) perturbations</li>
+                <li><strong>RL Policy Gradients:</strong> Ascending expected cumulative reward</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="formula-banner">
+            <span class="formula-label">Core Bridge</span>
+            <code>w<sub>t+1</sub> = w<sub>t</sub> &minus; &eta;&thinsp;&nabla;L(w<sub>t</sub>) &nbsp;|&nbsp; &nabla;L = &lambda;&nabla;g (Lagrange)</code>
+          </div>
+        </div>
+
+        <div class="lab-panel reveal" data-parallax="-0.05">
+          <div class="lab-header">
+            <div>
+              <span class="lab-kicker">Interactive Lab 03</span>
+              <h3>Click Contour Map to Drop Optimizer</h3>
+            </div>
+            <div class="lab-controls-inline">
+              <button id="grad-reset-btn" class="btn-small" type="button">Reset Path</button>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="grad-canvas" class="clickable-canvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Learning Rate <code>&eta;</code></span>
+                <strong id="grad-lr-val">0.08</strong>
+              </div>
+              <input id="grad-lr-slider" type="range" min="0.01" max="0.22" step="0.01" value="0.08" />
+            </div>
+            <label class="toggle-chip">
+              <input id="grad-momentum-toggle" type="checkbox" checked />
+              <span>Enable Momentum (&beta; = 0.78)</span>
+            </label>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span>Weights (w<sub>1</sub>, w<sub>2</sub>)</span>
+              <code id="grad-pos">(1.80, 1.40)</code>
+            </div>
+            <div class="readout-box">
+              <span>Loss L(w)</span>
+              <code id="grad-loss">0.000</code>
+            </div>
+            <div class="readout-box">
+              <span>||&nabla;L|| Magnitude</span>
+              <code id="grad-norm">0.000</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         04. CURL & VECTOR FIELDS — DIVERGENCE, ROTATION & FLOW AI
+         ============================================================ -->
+    <section id="curl" class="concept-section alt-layout" data-chapter="curl">
+      <div class="section-inner">
+        <div class="lab-panel reveal" data-parallax="-0.06">
+          <div class="lab-header">
+            <div>
+              <span class="lab-kicker">Interactive Lab 04</span>
+              <h3>Vector Field, Curl &amp; Paddlewheel Probe</h3>
+            </div>
+            <div class="lab-controls-inline">
+              <select id="curl-mode-select" class="select-input">
+                <option value="vortex">Rotational Vortex: F = (&minus;y, x)</option>
+                <option value="source">Radial Source: F = (x, y)</option>
+                <option value="shear">Shear Flow: F = (y, 0.2x)</option>
+                <option value="swirl">Damped Spiral: F = (&minus;0.3x&minus;y, x&minus;0.3y)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="curl-canvas" class="clickable-canvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <span class="hint-text">Move or drag across the vector field to test local rotation with the amber paddlewheel probe.</span>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span>Field F(x, y)</span>
+              <code id="curl-vec">(0.00, 0.00)</code>
+            </div>
+            <div class="readout-box">
+              <span>Curl (&nabla; &times; F)<sub>z</sub></span>
+              <code id="curl-val">2.00</code>
+            </div>
+            <div class="readout-box">
+              <span>Divergence &nabla; &middot; F</span>
+              <code id="div-val">0.00</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-copy" data-parallax="0.07">
+          <div class="chapter-tag">04 / Vector Calculus &amp; Integral Theorems</div>
+          <h2 class="section-title">
+            <em>Curl</em>, Divergence &amp; Continuous Generative Flows
+          </h2>
+          <p class="lead">
+            A vector field assigns direction and force to every point in space. Divergence (<code>&nabla; &middot; F</code>)
+            tracks expansion; Curl (<code>&nabla; &times; F</code>) reveals microscopic rotation &mdash; telling us whether
+            a field is conservative (<code>&nabla; &times; F = 0</code>) or swirling.
+          </p>
+
+          <div class="dual-cards">
+            <article class="info-card">
+              <h3>NMIMS Syllabus Roots</h3>
+              <ul>
+                <li>Gradient, Divergence &amp; Curl operators</li>
+                <li>Scalar potentials &amp; irrotational / solenoidal fields</li>
+                <li>Line &amp; Surface integrals</li>
+                <li>Green&rsquo;s, Stokes&rsquo; &amp; Gauss&rsquo;s Divergence Theorems</li>
+              </ul>
+            </article>
+            <article class="info-card accent-rose">
+              <h3>Applicability in AI</h3>
+              <ul>
+                <li><strong>Physics-Informed NNs (PINNs):</strong> Enforcing Maxwell &amp; Navier-Stokes curl/div PDEs</li>
+                <li><strong>Score-Based Diffusion:</strong> Learning conservative score fields <code>&nabla;<sub>x</sub> log p(x)</code></li>
+                <li><strong>Neural ODEs &amp; Flow Matching:</strong> Transporting probability mass via continuity equation</li>
+                <li><strong>Multi-Agent Games:</strong> Detecting cyclic rotational dynamics in GANs &amp; MARL</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="formula-banner">
+            <span class="formula-label">Core Bridge</span>
+            <code>(&nabla; &times; F)<sub>z</sub> = &part;F<sub>y</sub>/&part;x &minus; &part;F<sub>x</sub>/&part;y &nbsp;|&nbsp; &oint; F&middot;dr = &iint; (&nabla;&times;F)&middot;dS</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         05. VECTORS & LINEAR ALGEBRA — EMBEDDINGS, ATTENTION & EIGENVALUES
+         ============================================================ -->
+    <section id="vectors" class="concept-section" data-chapter="vectors">
+      <div class="section-inner">
+        <div class="concept-copy" data-parallax="0.06">
+          <div class="chapter-tag">05 / Vectors &amp; Linear Algebra</div>
+          <h2 class="section-title">
+            From <em>Dot Products</em> to Transformer Attention &amp; PCA
+          </h2>
+          <p class="lead">
+            In Semester II&rsquo;s Linear Algebra, vectors represent geometric space and matrices represent linear
+            transformations. In AI, words, images, and user preferences all live as high-dimensional vectors.
+          </p>
+
+          <div class="dual-cards">
+            <article class="info-card">
+              <h3>NMIMS Syllabus Roots</h3>
+              <ul>
+                <li>Systems of linear equations, rank &amp; determinants</li>
+                <li>Vector spaces, basis, orthogonality &amp; projections</li>
+                <li>Eigenvalues, eigenvectors &amp; diagonalization</li>
+                <li>Ordinary Differential Equations (ODEs)</li>
+              </ul>
+            </article>
+            <article class="info-card accent-amber">
+              <h3>Applicability in AI</h3>
+              <ul>
+                <li><strong>Semantic Embeddings:</strong> Vector arithmetic &amp; Cosine Similarity retrieval (RAG)</li>
+                <li><strong>Transformer Attention:</strong> Scaled dot product <code>softmax(QK<sup>T</sup> / &radic;d)V</code></li>
+                <li><strong>PCA &amp; Dimensionality Reduction:</strong> Top eigenvectors of covariance matrices</li>
+                <li><strong>LoRA Fine-Tuning:</strong> Low-rank matrix factorization <code>&Delta;W = BA</code></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="formula-banner">
+            <span class="formula-label">Core Bridge</span>
+            <code>cos(&theta;) = (q &middot; k) / (||q||&thinsp;||k||) &nbsp;|&nbsp; A&thinsp;v = &lambda;&thinsp;v</code>
+          </div>
+        </div>
+
+        <div class="lab-panel reveal" data-parallax="-0.05">
+          <div class="lab-header">
+            <div>
+              <span class="lab-kicker">Interactive Lab 05</span>
+              <h3>Query-Key Attention &amp; Vector Geometry</h3>
+            </div>
+            <div class="lab-controls-inline">
+              <label class="toggle-chip">
+                <input id="vec-proj-toggle" type="checkbox" checked />
+                <span>Show Projection</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas id="vec-canvas" class="clickable-canvas"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Query Vector Angle <code>&theta;<sub>q</sub></code></span>
+                <strong id="vec-q-val">25&deg;</strong>
+              </div>
+              <input id="vec-q-slider" type="range" min="-180" max="180" step="1" value="25" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Key Vector Angle <code>&theta;<sub>k</sub></code></span>
+                <strong id="vec-k-val">62&deg;</strong>
+              </div>
+              <input id="vec-k-slider" type="range" min="-180" max="180" step="1" value="62" />
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-box">
+              <span>Dot Product q &middot; k</span>
+              <code id="vec-dot">0.00</code>
+            </div>
+            <div class="readout-box">
+              <span>Cosine Similarity</span>
+              <code id="vec-cos">0.000</code>
+            </div>
+            <div class="readout-box">
+              <span>Angle &Delta;&theta;</span>
+              <code id="vec-angle">37&deg;</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         06. NMIMS INDORE SYLLABUS EXPLORER & TEXTBOOKS
+         ============================================================ -->
+    <section id="syllabus" class="syllabus-section" data-chapter="syllabus">
+      <div class="syllabus-container">
+        <div class="syllabus-header reveal" data-parallax="0.04">
+          <div class="chapter-tag">06 / NMIMS Indore Curriculum Blueprint</div>
+          <h2 class="section-title">
+            First-Year B.Tech <em>AI &amp; Data Science</em> Mathematics Map
+          </h2>
+          <p class="lead">
+            Explore how SVKM&rsquo;s NMIMS (MPSTME / Indore) structures its foundational mathematics across Semester I
+            and Semester II, and why each unit directly unlocks Artificial Intelligence research and engineering.
+          </p>
+        </div>
+
+        <div class="syllabus-tabs" role="tablist" aria-label="Syllabus Categories">
+          <button class="tab-btn active" data-tab="all" role="tab" aria-selected="true">All Modules</button>
+          <button class="tab-btn" data-tab="sem1" role="tab" aria-selected="false">Sem I: Calculus (4 Cr)</button>
+          <button class="tab-btn" data-tab="vector" role="tab" aria-selected="false">Vector Calculus</button>
+          <button class="tab-btn" data-tab="sem2" role="tab" aria-selected="false">Sem II: Linear Algebra &amp; ODEs (4 Cr)</button>
+        </div>
+
+        <div id="syllabus-grid" class="syllabus-grid"></div>
+
+        <div class="references-panel reveal">
+          <div class="ref-header">
+            <h3>Prescribed Textbooks &amp; References</h3>
+            <span class="pill pill-outline">NMIMS Official Reading List</span>
+          </div>
+          <div id="books-grid" class="books-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">&nabla;</span>
+        <div>
+          <strong>Rushita Varma &mdash; First Web Application</strong>
+          <p>1st Year B.Tech in Artificial Intelligence &amp; Data Science &bull; SVKM&rsquo;s NMIMS Indore</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Built with pure HTML5 Canvas, CSS Parallax &amp; Vanilla ES Modules</span>
+        <a href="#hero">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
