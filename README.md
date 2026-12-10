@@ -13,6 +13,8 @@ An interactive parallax-scroll web experience connecting First-Year Engineering 
 - **Vectors & Linear Algebra** — Query-Key dot product, cosine similarity, orthogonal projections, and Transformer Attention
 - **NMIMS Indore Syllabus Explorer** — Semester I (*Calculus*), Vector Calculus, Semester II (*Linear Algebra & Differential Equations*), and official reference textbooks
 
+- live demo- https://rushitavarma28.github.io/calculus-ai-observatory
+
 ## Running Locally
 
 Because the application uses ES modules (`type="module"`), serve it over a local HTTP server:
